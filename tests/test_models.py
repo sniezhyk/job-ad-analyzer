@@ -4,7 +4,7 @@ from pydantic import ValidationError
 from app.models import JobAd
 
 def test_job_ad():
-    job = JobAd(title="...", location="...", skills=["..."])
+    job = JobAd(title="...", location="...", topics=["..."])
     assert job.salary_min is None
     assert job.salary_max is None
     assert job.remote is None
@@ -13,7 +13,7 @@ def test_job_ad():
 
 
 def test_job_ad_with_salary():
-    job = JobAd(title="...", location="...", salary_min=1000, salary_max=2000, skills=["..."], level="junior", remote=True, remote_max_days_in_the_week=2)
+    job = JobAd(title="...", location="...", salary_min=1000, salary_max=2000, topics=["..."], level="junior", remote=True, remote_max_days_in_the_week=2)
     assert job.salary_min == 1000
     assert job.salary_max == 2000
     assert job.remote is True
@@ -22,6 +22,6 @@ def test_job_ad_with_salary():
 
 def test_job_ad_with_invalid_remote_max_days_in_the_week():
     with pytest.raises(ValidationError):
-        JobAd(title="...", location="...", skills=["..."], remote_max_days_in_the_week=9)
+        JobAd(title="...", location="...", topics=["..."], remote_max_days_in_the_week=9)
 
 
